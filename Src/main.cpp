@@ -26,11 +26,14 @@ int main()
 	// 3. Infinite blink loop
 	while (true) {
 		led.write_high();
-			for (volatile int i = 0; i < 100000; ++i); // Crude delay loop
+	    for (int i = 0; i < 100000; ++i) {
+	    	asm volatile ("nop"); // Prevents the compiler from optimizing out the loop!
+	    }
 
-		led.write_low();
-			for (volatile int i = 0; i < 100000; ++i);
+	    led.write_low();
+	    for (int i = 0; i < 100000; ++i) {
+	    	asm volatile ("nop");
+	    }
 	}
-
 	return 0;
 }
