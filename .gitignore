@@ -1,0 +1,21 @@
+# STM32CubeIDE Build Directories
+/Debug/
+/Release/
+/Build/
+
+# Compiled Binary & Object Files
+*.elf
+*.bin
+*.hex
+*.o
+*.d
+*.su
+*.cyclo
+
+# Eclipse / IDE Workspace User Settings
+.settings/language.settings.xml
+*.launch
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
